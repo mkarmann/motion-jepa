@@ -10,7 +10,9 @@ Markus Karmann*, Shile Li*, Christian Internò, Bruno Andreis, David Klindt, Ran
 <p align="center">
   <a href="https://mkarmann.github.io/motion-jepa-project-page/"><img src="https://img.shields.io/badge/Project-Page-2ea44f" alt="Project Page"></a>
   <a href="https://arxiv.org/abs/2609.23881"><img src="https://img.shields.io/badge/arXiv-2609.23881-b31b1b.svg" alt="arXiv"></a>
+  <img src="https://img.shields.io/badge/ICLR-2027-blue" alt="Accepted to ICLR 2027">
   <a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey" alt="Paper License"></a>
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/Code-CC%20BY--NC%204.0-lightgrey" alt="Code License"></a>
 </p>
 
 ![](images/framework.png)
@@ -54,7 +56,7 @@ uv run python evaluate.py --run-dir ./runs/pong_motionjepa
 
 **Datasets:** `pong`, `dino`, `golf`
 
-**Models:** `motionjepa`, `lewm`, `smwm`, `lewm-sigreg-time`, `lewm-tgt-detach`, `lewm-sigreg-flattened`
+**Models:** `motionjepa`, `lewm`, `smwm`, `lewm-sigreg-time`, `lewm-tgt-detach`, `lewm-sigreg-flattened`, `pldm`, `sadl`
 
 We also provide configurations for both default and hyperparameter-optimized versions in `configs/`:
 
@@ -62,9 +64,70 @@ We also provide configurations for both default and hyperparameter-optimized ver
 uv run python train.py --config configs/pong_lewm_optimized.yaml --output-dir ./runs/pong_lewm_optimized
 ```
 
+Trained checkpoints and offline probes for the reported runs are available as `motionjepa-runs.zip` on [Hugging Face](https://huggingface.co/StableMarkus/motion-jepa-all-experiments). Unzip the archive in the repository root to restore the `runs/` folder.
+
+## 📊 Encoder probing
+
+Residual-MLP encoder NMSE on the optimized hyperparameters, mean ± standard deviation over seeds 42, 43, and 44. Lower is better. MotionJEPA uses its published configuration. Runs marked with * are from a hyperparameter search. The best mean in each column is bold.
+
+### Pong
+
+| Method | avg. | ball | bats | score |
+| --- | --- | --- | --- | --- |
+| SMWM* | 0.651 ± 0.006 | 0.983 ± 0.024 | **0.002 ± 0.001** | 1.003 ± 0.001 |
+| LeWM* | 0.061 ± 0.007 | 0.163 ± 0.021 | 0.018 ± 0.001 | 0.012 ± 0.000 |
+| LeWM-Detached* | 0.048 ± 0.003 | 0.103 ± 0.007 | 0.038 ± 0.002 | 0.008 ± 0.001 |
+| LeWM-Time* | 0.687 ± 0.005 | 0.022 ± 0.004 | 0.972 ± 0.014 | 1.002 ± 0.001 |
+| LeWM-Flat* | 0.008 ± 0.000 | 0.012 ± 0.001 | 0.004 ± 0.000 | 0.008 ± 0.000 |
+| PLDM* | 0.193 ± 0.020 | 0.571 ± 0.095 | 0.006 ± 0.001 | 0.038 ± 0.028 |
+| SADL* | 0.654 ± 0.006 | 0.989 ± 0.015 | 1.002 ± 0.001 | **0.003 ± 0.001** |
+| MotionJEPA | **0.004 ± 0.000** | **0.005 ± 0.000** | 0.003 ± 0.001 | 0.004 ± 0.001 |
+
+### Dino
+
+| Method | avg. | cactus | clouds | dino | hearts | sky |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMWM* | 0.606 ± 0.034 | 0.398 ± 0.038 | 1.005 ± 0.031 | 0.003 ± 0.000 | 0.775 ± 0.145 | 0.069 ± 0.065 |
+| LeWM* | 0.282 ± 0.010 | 0.990 ± 0.006 | 0.059 ± 0.005 | 0.751 ± 0.059 | 0.011 ± 0.002 | 0.012 ± 0.002 |
+| LeWM-Detached* | 0.332 ± 0.003 | 1.005 ± 0.002 | 0.073 ± 0.002 | 0.959 ± 0.009 | 0.011 ± 0.003 | 0.017 ± 0.002 |
+| LeWM-Time* | 0.697 ± 0.002 | 0.005 ± 0.001 | 1.004 ± 0.001 | 0.003 ± 0.001 | 0.971 ± 0.006 | 1.004 ± 0.001 |
+| LeWM-Flat* | 0.301 ± 0.007 | 0.650 ± 0.104 | 0.498 ± 0.027 | 0.002 ± 0.000 | 0.007 ± 0.001 | 0.016 ± 0.003 |
+| PLDM* | 0.353 ± 0.001 | **0.004 ± 0.000** | 0.755 ± 0.001 | **0.001 ± 0.000** | **0.003 ± 0.001** | **0.003 ± 0.000** |
+| SADL* | 0.656 ± 0.001 | 0.992 ± 0.006 | 0.754 ± 0.001 | 1.002 ± 0.001 | 0.011 ± 0.001 | **0.003 ± 0.001** |
+| MotionJEPA | **0.021 ± 0.002** | 0.011 ± 0.001 | **0.037 ± 0.003** | 0.006 ± 0.002 | 0.006 ± 0.002 | 0.004 ± 0.000 |
+
+### Golf
+
+| Method | avg. | bars | cross | ball | wood |
+| --- | --- | --- | --- | --- | --- |
+| SMWM* | 0.727 ± 0.002 | 1.000 ± 0.001 | 0.986 ± 0.001 | **0.002 ± 0.001** | 1.003 ± 0.001 |
+| LeWM* | 0.760 ± 0.006 | 1.001 ± 0.001 | 1.002 ± 0.000 | 0.909 ± 0.069 | 0.110 ± 0.052 |
+| LeWM-Detached* | 0.745 ± 0.007 | 1.002 ± 0.001 | 1.002 ± 0.001 | 0.908 ± 0.018 | 0.048 ± 0.012 |
+| LeWM-Time* | 0.985 ± 0.004 | 0.972 ± 0.010 | 0.992 ± 0.012 | 0.984 ± 0.002 | 1.002 ± 0.001 |
+| LeWM-Flat* | 0.299 ± 0.022 | 0.317 ± 0.047 | 0.059 ± 0.014 | 0.312 ± 0.054 | 0.377 ± 0.036 |
+| PLDM* | 0.373 ± 0.001 | 0.997 ± 0.001 | **0.026 ± 0.004** | 0.004 ± 0.001 | 0.021 ± 0.002 |
+| SADL* | 0.750 ± 0.000 | 1.002 ± 0.000 | 1.002 ± 0.000 | 0.955 ± 0.004 | **0.014 ± 0.001** |
+| MotionJEPA | **0.061 ± 0.010** | **0.095 ± 0.010** | 0.083 ± 0.003 | 0.033 ± 0.019 | 0.033 ± 0.007 |
+
+## 🎞️ Latent trajectories
+
+The three paper trajectory figures, one PNG per environment:
+
+```bash
+uv run python plot_latent_trajectories.py
+```
+
+The figures are written to `visualizations/`.
+
 ## ❤️ Acknowledgement
 
 The core JEPA model architecture and SIGReg loss are taken from [LeWorldModel](https://github.com/lucas-maes/le-wm). We thank the authors for releasing their code.
+
+The SMWM baseline follows [Sensorimotor World Models](https://github.com/petr-ivashkov/sensorimotor-world-model) by Ivashkov, Balestriero, and Schölkopf. The PLDM baseline follows [Sobal et al.](https://arxiv.org/abs/2502.14819); its VICReg, temporal-alignment, and inverse-dynamics losses are adapted from [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel). The SADL baseline uses Supply And Demand Loss from [Sun et al.](https://arxiv.org/abs/2611.21596), with the regularizer adapted from [zju3dv/SADL](https://github.com/zju3dv/SADL).
+
+## 📄 License
+
+This repository is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [LICENSE](LICENSE). Third-party code keeps its original license, including the MIT-licensed planning submodule and the SADL regularizer adapted from [zju3dv/SADL](https://github.com/zju3dv/SADL).
 
 ## 📚 Citation
 

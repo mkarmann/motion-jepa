@@ -5,6 +5,9 @@ variance/isotropy regularizer it prevents representation collapse with an
 inverse-dynamics head: an action decoder must recover the action taken between
 two consecutive frame embeddings. If the encoder collapsed, actions could not be
 recovered, so this term keeps the representation informative.
+
+Follows Sensorimotor World Models (Ivashkov, Balestriero, and Schölkopf):
+https://github.com/petr-ivashkov/sensorimotor-world-model
 """
 
 import torch

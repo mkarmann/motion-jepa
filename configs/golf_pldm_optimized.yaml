@@ -1,0 +1,8 @@
+model_type: pldm
+dataset_type: golf
+std_weight: 18.0
+cov_weight: 12.0
+temp_align_weight: 0.2
+std_t_weight: 5.0
+cov_t_weight: 20.0
+idm_weight: 1.0

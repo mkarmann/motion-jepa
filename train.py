@@ -22,9 +22,16 @@ def train(model_type='lewm',
           embed_dim=None,
           history_size=3,
           sigreg_weight=None,
+          sadl_lambda_s=None,
           diff_sigreg_weight=None,
           diff_pred_weight=None,
           action_pred_weight=None,
+          temp_align_weight=None,
+          std_weight=None,
+          std_t_weight=None,
+          cov_weight=None,
+          cov_t_weight=None,
+          idm_weight=None,
           img_size=112,
           episode_length=None,
           lr=5e-5,
@@ -63,12 +70,26 @@ def train(model_type='lewm',
     )
     if sigreg_weight is not None:
         model_kw['sigreg_weight'] = sigreg_weight
+    if sadl_lambda_s is not None:
+        model_kw['sadl_lambda_s'] = sadl_lambda_s
     if diff_sigreg_weight is not None:
         model_kw['diff_sigreg_weight'] = diff_sigreg_weight
     if diff_pred_weight is not None:
         model_kw['diff_pred_weight'] = diff_pred_weight
     if action_pred_weight is not None:
         model_kw['action_pred_weight'] = action_pred_weight
+    if temp_align_weight is not None:
+        model_kw['temp_align_weight'] = temp_align_weight
+    if std_weight is not None:
+        model_kw['std_weight'] = std_weight
+    if std_t_weight is not None:
+        model_kw['std_t_weight'] = std_t_weight
+    if cov_weight is not None:
+        model_kw['cov_weight'] = cov_weight
+    if cov_t_weight is not None:
+        model_kw['cov_t_weight'] = cov_t_weight
+    if idm_weight is not None:
+        model_kw['idm_weight'] = idm_weight
     model = registry_create_model(**model_kw).to(device)
 
     if compile:
@@ -116,9 +137,16 @@ def main():
     parser.add_argument('--embed-dim', type=int, default=None)
     parser.add_argument('--history-size', type=int, default=3)
     parser.add_argument('--sigreg-weight', type=float, default=None)
+    parser.add_argument('--sadl-lambda-s', type=float, default=None)
     parser.add_argument('--diff-sigreg-weight', type=float, default=None)
     parser.add_argument('--diff-pred-weight', type=float, default=None)
     parser.add_argument('--action-pred-weight', type=float, default=None)
+    parser.add_argument('--temp-align-weight', type=float, default=None)
+    parser.add_argument('--std-weight', type=float, default=None)
+    parser.add_argument('--std-t-weight', type=float, default=None)
+    parser.add_argument('--cov-weight', type=float, default=None)
+    parser.add_argument('--cov-t-weight', type=float, default=None)
+    parser.add_argument('--idm-weight', type=float, default=None)
     parser.add_argument('--img-size', type=int, default=112)
     parser.add_argument('--episode-length', type=int, default=None, help='Training episode length (default: history_size + 1)')
     parser.add_argument('--output-dir', default='./runs/default')

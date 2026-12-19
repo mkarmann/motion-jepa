@@ -211,3 +211,6 @@ paper_scripts/data/
 
 # Local training runs / checkpoints
 runs/
+
+# Generated plots and videos
+visualizations/

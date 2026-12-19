@@ -78,7 +78,19 @@ def load_pretrained_model(checkpoint_dir, weights_name='model.pt', config_name=R
         history_size=config.get('history_size', 3),
         state_dim=config.get('state_dim', 2),
     )
-    for key in ('sigreg_weight', 'diff_sigreg_weight', 'diff_pred_weight', 'action_pred_weight'):
+    for key in (
+        'sigreg_weight',
+        'sadl_lambda_s',
+        'diff_sigreg_weight',
+        'diff_pred_weight',
+        'action_pred_weight',
+        'temp_align_weight',
+        'std_weight',
+        'std_t_weight',
+        'cov_weight',
+        'cov_t_weight',
+        'idm_weight',
+    ):
         if config.get(key) is not None:
             model_kw[key] = config[key]
     model = registry_create_model(**model_kw)

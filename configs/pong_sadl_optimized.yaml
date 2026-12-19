@@ -1,0 +1,4 @@
+model_type: sadl
+dataset_type: pong
+sigreg_weight: 0.015
+sadl_lambda_s: 0.03  # best of sweep: 0.01, 0.03, 0.1, 0.3, and 1

@@ -30,6 +30,12 @@ STATE_GROUPS = {
     'dino': DinoDataset.state_groups,
     'golf': GolfDataset.state_groups,
 }
+# Pre-print checkpoints use these dataset names for the same games.
+_DATASET_ALIASES = {'dino7': 'dino', 'golf14': 'golf'}
+
+
+def _canonical_dataset(name: str) -> str:
+    return _DATASET_ALIASES.get(name, name)
 
 
 @torch.no_grad()
@@ -47,12 +53,15 @@ def evaluate(run_dir, device=None, use_amp=True, eval_dataset_size=10_000):
         torch.cuda.manual_seed(seed)
 
     dataset_type = cfg['dataset_type']
-    groups = STATE_GROUPS[dataset_type]
+    groups = STATE_GROUPS[_canonical_dataset(dataset_type)]
     history_size = int(cfg['history_size'])
     rollout_steps = int(cfg['rollout_steps'])
     episode_length = int(cfg['episode_length'])
     state_dim = int(cfg['state_dim'])
-    probe_names = list(cfg['probes'])
+    probe_names = [name for name in cfg['probes'] if str(name).startswith('state_')]
+    skipped = [name for name in cfg['probes'] if name not in probe_names]
+    if skipped:
+        print(f'Skipping probes this script does not score: {", ".join(skipped)}')
 
     print('Loading model and probes...')
     model, _ = load_pretrained_model(run_dir / PRE_TRAIN_DIR)
@@ -72,7 +81,7 @@ def evaluate(run_dir, device=None, use_amp=True, eval_dataset_size=10_000):
     print('Initializing evaluation dataset...')
     eval_loader = registry_create_dataloader(
         registry_create_dataset(
-            dataset_type=dataset_type, img_size=int(cfg['img_size']), episode_length=episode_length,
+            dataset_type=_canonical_dataset(dataset_type), img_size=int(cfg['img_size']), episode_length=episode_length,
             size=eval_dataset_size, seed=seed,
         ),
         batch_size=int(cfg['batch_size']), shuffle=False, device=device,

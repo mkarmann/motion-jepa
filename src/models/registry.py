@@ -10,6 +10,8 @@ from src.models.lewm_sigreg_flattened.jepa import LeWMSigRegFlattened
 from src.models.lewm_sigreg_time.jepa import LeWMSigRegTime
 from src.models.lewm_tgt_detach.jepa import LeWMTgtDetach
 from src.models.motionjepa.jepa import MotionJEPA
+from src.models.pldm.jepa import PLDM
+from src.models.sadl.jepa import SADL
 from src.models.smwm.jepa import SMWM
 
 LEWM_AR_PREDICTOR = dict(depth=6, heads=16, mlp_dim=2048, dim_head=64, dropout=0.1, emb_dropout=0.0)
@@ -78,13 +80,15 @@ def registry_create_model(model_type='lewm', embed_dim=None, img_size=224, actio
         'lewm-sigreg-flattened': LeWMSigRegFlattened,
         'lewm-tgt-detach': LeWMTgtDetach,
         'motionjepa': MotionJEPA,
+        'pldm': PLDM,
+        'sadl': SADL,
         'smwm': SMWM,
     }
     model_cls = models.get(model_type)
     if model_cls is None:
         raise ValueError(
             f'Unknown model type: {model_type!r}. '
-            f'Options: lewm, lewm-sigreg-time, lewm-sigreg-flattened, lewm-tgt-detach, motionjepa, smwm.'
+            f'Options: lewm, lewm-sigreg-time, lewm-sigreg-flattened, lewm-tgt-detach, motionjepa, pldm, sadl, smwm.'
         )
     return _create_model(model_cls, d, img_size, action_dim, history_size, **kwargs)
 

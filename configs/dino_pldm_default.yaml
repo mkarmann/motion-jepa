@@ -1,0 +1,8 @@
+model_type: pldm
+dataset_type: dino
+std_weight: 18.0
+cov_weight: 12.0
+temp_align_weight: 0.2
+std_t_weight: 0.7
+cov_t_weight: 0.0
+idm_weight: 0.0

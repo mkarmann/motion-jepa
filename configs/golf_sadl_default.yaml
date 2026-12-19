@@ -1,0 +1,4 @@
+model_type: sadl
+dataset_type: golf
+sigreg_weight: 0.015
+sadl_lambda_s: 0.01
