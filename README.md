@@ -132,14 +132,12 @@ This repository is licensed under [CC BY-NC 4.0](https://creativecommons.org/lic
 ## 📚 Citation
 
 ```bibtex
-@misc{motionjepa2026,
-      title={MotionJEPA: Preventing Temporal Feature Collapse by Capturing Visual Changes in Latent Space}, 
+@inproceedings{karmann2027motionjepa,
+      title={MotionJEPA: Preventing Temporal Feature Collapse by Capturing Visual Changes in Latent Space},
       author={Markus Karmann and Shile Li and Christian Internò and Bruno Andreis and David Klindt and Randall Balestriero and Jindong Gu and Philip Torr and Qi Zhang and Peng-Tao Jiang and Hao Zhang and Bo Li and Onay Urfalioglu},
-      year={2026},
-      eprint={2609.23881},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2609.23881}, 
+      booktitle={The Fifteenth International Conference on Learning Representations},
+      year={2027},
+      url={https://openreview.net/forum?id=OhIFmmrsXg}
 }
 ```
 
